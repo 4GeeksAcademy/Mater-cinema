@@ -3,24 +3,73 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World with Typescript</title>
+    <title>Cinema Seat Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body class="min-h-screen bg-slate-100 text-slate-900">
-    <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 p-6">
-      <h1 class="text-4xl font-bold tracking-tight">Hello World with Typescript</h1>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <main class="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-8 px-4 py-10 sm:px-8">
+      <header class="space-y-3">
+        <p class="text-sm uppercase tracking-[0.2em] text-cyan-300">Cinema Seat Manager</p>
+        <h1 class="text-3xl font-bold sm:text-4xl">Clickable Seat Reservation Grid</h1>
+        <p class="max-w-3xl text-sm text-slate-300 sm:text-base">
+          Click an available seat to reserve it. Occupied seats cannot be selected again.
+        </p>
+      </header>
 
-      <section class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <img
-          src="/rigo-baby.jpg"
-          alt="Hello Rigo"
-          class="h-64 w-full bg-slate-50 object-contain p-2"
-        />
-        <div class="p-5">
-          <h2 class="text-xl font-semibold text-slate-900">Hello Rigo</h2>
-          <p id="app" class="mt-2 text-sm text-slate-600"></p>
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 shadow-2xl shadow-cyan-900/20 sm:p-7">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-5 text-sm">
+            <div class="flex items-center gap-2">
+              <span class="h-4 w-4 rounded bg-sky-400"></span>
+              <span>Available (L)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="h-4 w-4 rounded bg-fuchsia-600"></span>
+              <span>Occupied (X)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="h-4 w-4 animate-pulse rounded bg-amber-300"></span>
+              <span>Adjacent match</span>
+            </div>
+          </div>
+          <div id="seatCounts" class="text-sm font-medium text-cyan-200"></div>
         </div>
+
+        <div class="mb-6 overflow-x-auto">
+          <div class="mb-3 text-center text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Screen</div>
+          <div class="mx-auto h-3 w-full max-w-3xl rounded-full bg-gradient-to-r from-cyan-500 via-sky-300 to-cyan-500 opacity-70"></div>
+          <div id="seatGrid" class="mx-auto mt-6 grid min-w-[640px] grid-cols-[auto_repeat(10,minmax(0,1fr))] gap-2"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button
+            id="previousAdjacentButton"
+            type="button"
+            class="rounded-lg border border-cyan-400 px-4 py-2 font-semibold text-cyan-200 transition hover:bg-cyan-950"
+          >
+            Previous Adjacent
+          </button>
+          <button
+            id="findAdjacentButton"
+            type="button"
+            class="rounded-lg bg-cyan-500 px-4 py-2 font-semibold text-slate-950 transition hover:bg-cyan-400"
+          >
+            Find Adjacent Seats
+          </button>
+          <button
+            id="resetButton"
+            type="button"
+            class="rounded-lg border border-slate-600 px-4 py-2 font-semibold text-slate-200 transition hover:bg-slate-800"
+          >
+            Reset Room
+          </button>
+        </div>
+
+        <p id="statusMessage" class="mt-5 rounded-lg bg-slate-800 px-4 py-3 text-sm text-slate-200">
+          Room initialized. Choose a seat.
+        </p>
       </section>
     </main>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/script.js"></script>
   </body>
 </html>
